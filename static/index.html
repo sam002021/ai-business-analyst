@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AI Analyst" />
+  <link rel="manifest" href="/static/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png" />
+  <title>AI Business Analyst — Intelligent Data Analytics & Decision Support</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Auth Overlay -->
+  <div id="auth-overlay" class="auth-overlay">
+    <div class="card auth-card">
+      <div class="brand" style="border:none;padding:0 0 16px 0;">
+        <div class="brand-badge">AI</div>
+        <div>
+          <div class="brand-title">AI Business Analyst</div>
+          <div class="brand-sub">Enterprise Decision Support Platform</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label style="font-size:12px;color:var(--text-secondary);">Email / Username</label>
+          <input id="auth-username" class="input" type="text" value="analyst@company.com" />
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--text-secondary);">Password</label>
+          <input id="auth-password" class="input" type="password" value="Analyst@2026" />
+        </div>
+        <div id="auth-error" style="color:var(--danger);font-size:12px;display:none;"></div>
+        <button id="auth-login-btn" class="btn btn-primary" style="width:100%;">Sign In to Workspace</button>
+        <button id="auth-register-btn" class="btn" style="width:100%;">Create New Analyst Account</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <div class="brand-title">AI Business Analyst</div>
+          <div class="brand-sub">Decision Intelligence</div>
+        </div>
+      </div>
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-view="overview">📊 Overview</button>
+        <button class="nav-item" data-view="data-sources">📁 Data Sources</button>
+        <button class="nav-item" data-view="data-quality">🛡️ Data Quality</button>
+        <button class="nav-item" data-view="kpi-dashboard">📈 KPI Dashboard</button>
+        <button class="nav-item" data-view="ai-analyst">🤖 AI Analyst</button>
+        <button class="nav-item" data-view="sql-workspace">⚡ SQL Workspace</button>
+        <button class="nav-item" data-view="trends-anomalies">🔍 Trends & Anomalies</button>
+        <button class="nav-item" data-view="root-cause">🧬 Root Cause Analysis</button>
+        <button class="nav-item" data-view="forecasting">🔮 Forecasting</button>
+        <button class="nav-item" data-view="recommendations">🎯 Recommendations</button>
+        <button class="nav-item" data-view="reports">📄 Reports</button>
+        <button class="nav-item" data-view="settings">⚙️ Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="user-badge" style="font-weight:600;margin-bottom:4px;">Principal Analyst</div>
+        <button id="logout-btn" class="btn btn-sm" style="width:100%;">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="btn btn-sm mobile-menu-btn">☰</button>
+          <h1 id="view-title" class="topbar-title">Overview</h1>
+        </div>
+        <div class="topbar-right">
+          <button id="install-pwa-btn" class="btn btn-sm" style="display:none;">📲 Install App</button>
+          <button id="quick-upload-btn" class="btn btn-primary btn-sm">+ Upload</button>
+          <button id="theme-toggle-btn" class="btn btn-sm">☀️ Light</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="content-wrap">
+        <div class="empty-state">Loading workspace...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+    <button class="mb-nav-item active" data-view="overview"><span>📊</span><span>Overview</span></button>
+    <button class="mb-nav-item" data-view="kpi-dashboard"><span>📈</span><span>KPIs</span></button>
+    <button class="mb-nav-item" data-view="ai-analyst"><span>🤖</span><span>Analyst</span></button>
+    <button class="mb-nav-item" data-view="trends-anomalies"><span>🔍</span><span>Alerts</span></button>
+    <button class="mb-nav-item" id="mb-more-btn"><span>☰</span><span>More</span></button>
+  </nav>
+
+  <!-- Drill-Down / Detail Modal -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 id="modal-title" class="card-title">Details</h3>
+        <button id="modal-close-btn" class="btn btn-sm">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

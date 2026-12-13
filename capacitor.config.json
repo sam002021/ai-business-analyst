@@ -1,0 +1,15 @@
+{
+  "appId": "com.aibusinessanalyst.app",
+  "appName": "AI Business Analyst",
+  "webDir": "static",
+  "server": {
+    "url": "http://10.0.2.2:8000",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "ios": {
+    "contentInset": "always"
+  }
+}
